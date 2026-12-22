@@ -1242,7 +1242,12 @@ a {
         bottom: 20px;
         right: 20px;
     }
-    
+
+    .scroll-to-top,
+    .scroll-to-footer {
+        right: 20px;
+    }
+
     .whatsapp-float svg {
         width: 26px;
         height: 26px;
