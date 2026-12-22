@@ -32,16 +32,42 @@ document.querySelectorAll('.nav-link').forEach(link => {
 // ===== Scroll Effects (unified, passive) =====
 const header = document.querySelector('.header');
 const scrollToTopBtn = document.getElementById('scrollToTop');
+const scrollToFooterBtn = document.getElementById('scrollToFooter');
+const footer = document.querySelector('.footer');
 
 window.addEventListener('scroll', () => {
     const scrollY = window.scrollY || window.pageYOffset;
     header.classList.toggle('scrolled', scrollY > 50);
     const visible = scrollY > 300;
     scrollToTopBtn.classList.toggle('visible', visible);
+    scrollToFooterBtn.classList.toggle('visible', visible);
 }, { passive: true });
 
 scrollToTopBtn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+scrollToFooterBtn.addEventListener('click', () => {
+    footer.scrollIntoView({ behavior: 'smooth', block: 'end' });
+});
+
+// ===== Contact Form to WhatsApp =====
+const contactForm = document.getElementById('contactForm');
+
+contactForm.addEventListener('submit', event => {
+    event.preventDefault();
+
+    const formData = new FormData(contactForm);
+    const message = [
+        'Ol\u00e1, vim pelo site da JMC e gostaria de fazer um pedido.',
+        '',
+        `Nome: ${formData.get('name')}`,
+        `Produto: ${formData.get('product')}`,
+        `Endere\u00e7o e detalhes: ${formData.get('details')}`
+    ].join('\n');
+
+    const whatsappUrl = `https://wa.me/5511964427838?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 });
 
 // ===== Product Cards Reference =====
